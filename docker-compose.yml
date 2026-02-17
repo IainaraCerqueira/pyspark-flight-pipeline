@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  raw-job:
+    build: .
+    volumes:
+      - .:/app
+    command: /opt/spark/bin/spark-submit jobs/ingestion.py
+
+  trusted-job:
+    build: .
+    volumes:
+      - .:/app
+    command: /opt/spark/bin/spark-submit jobs/trusted.py
+    depends_on:
+      raw-job:
+        condition: service_completed_successfully 
+
+  refined-job:
+    build: .
+    volumes:
+      - .:/app
+    command: /opt/spark/bin/spark-submit jobs/refined.py
+    depends_on:
+      trusted-job:
+        condition: service_completed_successfully

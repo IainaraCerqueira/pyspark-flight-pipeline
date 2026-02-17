@@ -1,0 +1,16 @@
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+
+data/
+
+
+spark-warehouse/
+metastore_db/
+*.log
+.DS_Store
+.idea/
+.vscode/
